@@ -1,0 +1,130 @@
+@import "tailwindcss";
+
+@theme {
+  /* ---- Color tokens ---- */
+  --color-obsidian: #0b0a08;
+  --color-obsidian-soft: #14120e;
+  --color-ink: #1c1914;
+  --color-ivory: #f6f1e7;
+  --color-ivory-soft: #efe8d8;
+  --color-champagne: #cba968;
+  --color-champagne-light: #e4cd9a;
+  --color-gold: #a9843f;
+  --color-gold-deep: #7c5f2c;
+  --color-blush: #d9b6a3;
+  --color-blush-soft: #e8d2c4;
+
+  /* ---- Type tokens ---- */
+  --font-display: "Playfair Display", "Times New Roman", serif;
+  --font-serif-italic: "Cormorant Garamond", serif;
+  --font-body: "Poppins", -apple-system, sans-serif;
+
+  --animate-marquee: marquee 32s linear infinite;
+  --animate-float: float 7s ease-in-out infinite;
+  --animate-spin-slow: spin 18s linear infinite;
+}
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-14px); }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-obsidian);
+  color: var(--color-ivory);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: var(--color-champagne);
+  color: var(--color-obsidian);
+}
+
+/* Slim luxury scrollbar */
+::-webkit-scrollbar { width: 9px; }
+::-webkit-scrollbar-track { background: var(--color-obsidian); }
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(var(--color-gold-deep), var(--color-champagne));
+  border-radius: 6px;
+}
+
+.font-display { font-family: var(--font-display); }
+.font-serif-italic { font-family: var(--font-serif-italic); font-style: italic; }
+
+.text-gradient-gold {
+  background: linear-gradient(115deg, #7c5f2c 0%, #e4cd9a 28%, #fff6dd 45%, #cba968 65%, #8a6a34 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.glass-panel {
+  background: color-mix(in srgb, var(--color-ivory) 6%, transparent);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid color-mix(in srgb, var(--color-ivory) 12%, transparent);
+}
+
+.glass-panel-light {
+  background: color-mix(in srgb, var(--color-ivory) 82%, transparent);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid color-mix(in srgb, var(--color-champagne) 30%, transparent);
+}
+
+.hairline {
+  border-color: color-mix(in srgb, var(--color-champagne) 35%, transparent);
+}
+
+.gold-divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--color-champagne) 50%, transparent);
+}
+
+.tracked {
+  letter-spacing: 0.28em;
+}
+
+.tracked-sm {
+  letter-spacing: 0.14em;
+}
+
+/* Reduced motion respect */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Swiper pagination — luxury gold dots */
+.swiper-pagination-bullet {
+  background: color-mix(in srgb, var(--color-ivory) 30%, transparent) !important;
+  opacity: 1 !important;
+  width: 6px !important;
+  height: 6px !important;
+}
+.swiper-pagination-bullet-active {
+  background: var(--color-champagne) !important;
+  width: 20px !important;
+  border-radius: 4px !important;
+  transition: width 0.3s ease;
+}
+
+/* Custom focus ring for luxury feel */
+a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible {
+  outline: 1px solid var(--color-champagne);
+  outline-offset: 3px;
+}
